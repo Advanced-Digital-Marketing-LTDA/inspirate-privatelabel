@@ -1,0 +1,12 @@
+{
+  "seoTitle": "Pedido recebido | Inspirate Marca Própria",
+  "description": "Recebemos o seu pedido de orçamento.",
+  "blocks": [
+    {
+      "_template": "cta",
+      "heading": "Recebemos o seu pedido",
+      "text": "A equipe da Inspirate vai avaliar o briefing e responder pelo e-mail ou WhatsApp informado.",
+      "actions": [{ "label": "Voltar à página inicial", "link": "/", "style": "secondary" }]
+    }
+  ]
+}

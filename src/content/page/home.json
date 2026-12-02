@@ -1,0 +1,59 @@
+{
+  "seoTitle": "Marca própria de pijamas e loungewear | Inspirate",
+  "description": "Produza sua marca de pijamas, camisolas, robes e loungewear com a Inspirate: revisão técnica de modelagem, busca de tecidos e responsabilidade pela cadeia inteira.",
+  "blocks": [
+    {
+      "_template": "hero",
+      "eyebrow": "Marca própria · Private label",
+      "headline": "Sua marca de pijamas e loungewear, produzida por quem entende de moda noite",
+      "tagline": "A Inspirate é fábrica e marca. Revisamos a modelagem, buscamos os tecidos e respondemos pela cadeia inteira de produção.",
+      "actions": [
+        { "label": "Pedir orçamento", "link": "#orcamento", "style": "primary" },
+        { "label": "Conhecer o atacado", "link": "https://atacado.inspirate.com.br", "style": "secondary" }
+      ]
+    },
+    {
+      "_template": "features",
+      "heading": "O que fazemos pela sua marca",
+      "intro": "Você cuida da marca e do cliente. A Inspirate cuida do produto.",
+      "items": [
+        { "title": "Revisão técnica da modelagem", "text": "Antes de produzir, a modelagem passa por revisão técnica." },
+        { "title": "Busca de tecidos", "text": "Buscamos e selecionamos os tecidos junto à nossa rede de fornecedores." },
+        { "title": "Rede de oficinas e fornecedores", "text": "Produzimos com uma rede grande de oficinas e fornecedores." },
+        { "title": "Design de produto", "text": "Peças com desenho forte, no padrão das coleções Inspirate." },
+        { "title": "Responsabilidade pela cadeia inteira", "text": "Uma única empresa responde por todas as etapas, da modelagem ao produto pronto." }
+      ]
+    },
+    {
+      "_template": "split",
+      "eyebrow": "Para quem",
+      "heading": "Marcas estabelecidas, com peças de maior valor agregado",
+      "body": "Trabalhamos com marcas que já têm nome no mercado e precisam de uma fábrica estruturada: pijamas, camisolas, robes e loungewear com acabamento e qualidade acima do básico.\n\nSe a sua marca tem um produto definido e quer um parceiro de produção, conte o seu projeto no formulário abaixo.",
+      "actions": [{ "label": "Pedir orçamento", "link": "#orcamento", "style": "primary" }],
+      "imageSide": "right"
+    },
+    {
+      "_template": "steps",
+      "heading": "Como pedir um orçamento",
+      "intro": "Do primeiro contato à proposta, em três passos.",
+      "items": [
+        { "title": "Envie o briefing", "text": "Conte quem é a sua marca, o produto que quer produzir e a quantidade estimada." },
+        { "title": "Avaliamos produto e volume", "text": "A equipe da Inspirate avalia se o projeto se encaixa na nossa produção." },
+        { "title": "Enviamos a proposta", "text": "Se houver encaixe, respondemos com a proposta de produção." }
+      ]
+    },
+    {
+      "_template": "quoteForm",
+      "heading": "Peça seu orçamento",
+      "intro": "Preencha o briefing. Respondemos pelo e-mail ou WhatsApp informado.",
+      "submitLabel": "Enviar pedido de orçamento",
+      "productOptions": [
+        { "label": "Pijamas" },
+        { "label": "Camisolas e short doll" },
+        { "label": "Robes e kaftans" },
+        { "label": "Loungewear" },
+        { "label": "Outro" }
+      ]
+    }
+  ]
+}

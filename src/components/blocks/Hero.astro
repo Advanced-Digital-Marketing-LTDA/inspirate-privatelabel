@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import { tinaField } from '@tinacms/astro/tina-field';
+import Actions from './Actions.astro';
+
+interface Props { data: any }
+const { data } = Astro.props;
+---
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      {data.eyebrow && <p class="eyebrow" data-tina-field={tinaField(data, 'eyebrow')}>{data.eyebrow}</p>}
+      {data.headline && <h1 class="display" data-tina-field={tinaField(data, 'headline')}>{data.headline}</h1>}
+      {data.tagline && <p class="lead" data-tina-field={tinaField(data, 'tagline')}>{data.tagline}</p>}
+      <Actions actions={data.actions} class="mt-8" />
+    </div>
+    {data.image && (
+      <div data-tina-field={tinaField(data, 'image')} class="hero-media">
+        <Image src={data.image} alt={data.imageAlt ?? ''} width={900} height={1100} loading="eager" fetchpriority="high" class="size-full object-cover" />
+      </div>
+    )}
+  </div>
+</section>

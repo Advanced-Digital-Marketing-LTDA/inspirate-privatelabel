@@ -1,0 +1,20 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+
+interface Props { data: any }
+const { data } = Astro.props;
+const items = (data.items ?? []).filter(Boolean);
+---
+<section class="section">
+  <div class="container narrow">
+    {data.heading && <h2 class="h2" data-tina-field={tinaField(data, 'heading')}>{data.heading}</h2>}
+    <div class="faq">
+      {items.map((item: any) => (
+        <details data-tina-field={tinaField(item)}>
+          <summary data-tina-field={tinaField(item, 'question')}>{item.question}</summary>
+          <p data-tina-field={tinaField(item, 'answer')}>{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

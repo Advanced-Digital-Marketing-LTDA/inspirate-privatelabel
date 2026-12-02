@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import { tinaField } from '@tinacms/astro/tina-field';
+import { paragraphs } from '../../lib/text';
+import Actions from './Actions.astro';
+
+interface Props { data: any }
+const { data } = Astro.props;
+const left = data.imageSide === 'left';
+---
+<section id="para-quem" class="section">
+  <div class:list={['container split', { 'split-reverse': left }, { 'split-text-only': !data.image }]}>
+    <div>
+      {data.eyebrow && <p class="eyebrow" data-tina-field={tinaField(data, 'eyebrow')}>{data.eyebrow}</p>}
+      {data.heading && <h2 class="h2" data-tina-field={tinaField(data, 'heading')}>{data.heading}</h2>}
+      <div class="prose" data-tina-field={tinaField(data, 'body')}>
+        {paragraphs(data.body).map((p) => <p>{p}</p>)}
+      </div>
+      <Actions actions={data.actions} class="mt-8" />
+    </div>
+    {data.image && (
+      <div data-tina-field={tinaField(data, 'image')} class="split-media">
+        <Image src={data.image} alt={data.imageAlt ?? ''} width={900} height={760} class="size-full object-cover" />
+      </div>
+    )}
+  </div>
+</section>

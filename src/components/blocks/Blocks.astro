@@ -1,0 +1,30 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+import Hero from './Hero.astro';
+import Features from './Features.astro';
+import Steps from './Steps.astro';
+import Split from './Split.astro';
+import Faq from './Faq.astro';
+import Cta from './Cta.astro';
+import QuoteForm from './QuoteForm.astro';
+import type { CmsPage } from '../../lib/data';
+
+interface Props { data?: CmsPage | null; whatsapp?: string | null }
+const { data, whatsapp } = Astro.props;
+const blocks = (data?.blocks ?? []).filter((b) => b !== null);
+---
+{blocks.map((block) => {
+  // Tina names block types per collection+field (PageBlocksHero), so dispatch on the suffix.
+  const kind = block.__typename.replace(/^PageBlocks/, '');
+  return (
+    <div data-tina-field={tinaField(block)}>
+      {kind === 'Hero' && <Hero data={block} />}
+      {kind === 'Features' && <Features data={block} />}
+      {kind === 'Steps' && <Steps data={block} />}
+      {kind === 'Split' && <Split data={block} />}
+      {kind === 'Faq' && <Faq data={block} />}
+      {kind === 'Cta' && <Cta data={block} />}
+      {kind === 'QuoteForm' && <QuoteForm data={block} whatsapp={whatsapp} />}
+    </div>
+  );
+})}
