@@ -1,0 +1,53 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+
+interface Props { data: any; whatsapp?: string | null }
+const { data, whatsapp } = Astro.props;
+const options = (data.productOptions ?? []).filter((o: any) => o?.label);
+---
+<section id="orcamento" class="section section-tint">
+  <div class="container narrow">
+    {data.heading && <h2 class="h2" data-tina-field={tinaField(data, 'heading')}>{data.heading}</h2>}
+    {data.intro && <p class="lead" data-tina-field={tinaField(data, 'intro')}>{data.intro}</p>}
+
+    <p id="quote-error" class="form-error" role="alert" hidden></p>
+
+    <form method="post" action="/api/quote" class="quote-form" novalidate>
+      <div class="field"><label for="q-name">Seu nome</label><input id="q-name" name="name" required maxlength="120" autocomplete="name" /></div>
+      <div class="field"><label for="q-brand">Nome da marca</label><input id="q-brand" name="brand" required maxlength="160" autocomplete="organization" /></div>
+      <div class="field"><label for="q-email">E-mail</label><input id="q-email" name="email" type="email" required maxlength="254" autocomplete="email" /></div>
+      <div class="field"><label for="q-phone">WhatsApp <span class="opt">(opcional)</span></label><input id="q-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" /></div>
+      <div class="field">
+        <label for="q-product">O que você quer produzir</label>
+        <select id="q-product" name="product" required>
+          <option value="" disabled selected>Escolha uma opção</option>
+          {options.map((o: any) => <option value={o.label}>{o.label}</option>)}
+        </select>
+      </div>
+      <div class="field"><label for="q-volume">Quantidade estimada por modelo</label><input id="q-volume" name="volume" required maxlength="160" /></div>
+      <div class="field wide"><label for="q-links">Site ou Instagram da marca, e links de referência <span class="opt">(opcional)</span></label><input id="q-links" name="links" maxlength="500" /></div>
+      <div class="field wide"><label for="q-message">Conte sobre o projeto <span class="opt">(opcional)</span></label><textarea id="q-message" name="message" rows="5" maxlength="4000"></textarea></div>
+      <div class="hp" aria-hidden="true"><label>Não preencha<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <div class="wide">
+        <button type="submit" class="btn btn-primary" data-tina-field={tinaField(data, 'submitLabel')}>{data.submitLabel ?? 'Enviar'}</button>
+        {whatsapp && <a class="btn btn-secondary" href={`https://wa.me/${whatsapp}`} rel="noopener">Falar pelo WhatsApp</a>}
+      </div>
+    </form>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var messages = {
+      invalido: 'Confira os campos do formulário e tente de novo.',
+      limite: 'Muitos envios seguidos. Aguarde alguns minutos e tente de novo.',
+      indisponivel: 'Não conseguimos registrar o pedido agora. Tente novamente em instantes.'
+    };
+    var code = new URLSearchParams(location.search).get('erro');
+    var box = document.getElementById('quote-error');
+    if (box && code && messages[code]) {
+      box.textContent = messages[code];
+      box.hidden = false;
+    }
+  })();
+</script>

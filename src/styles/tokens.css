@@ -1,0 +1,18 @@
+/*
+ * Design tokens: the only file to change when matching the retail theme
+ * (inspirate.com.br). Colors and fonts here are a neutral sleepwear palette.
+ */
+:root {
+  --color-bg: #faf7f3;
+  --color-surface: #ffffff;
+  --color-tint: #f1ebe4;
+  --color-ink: #231d1a;
+  --color-muted: #6a5f58;
+  --color-line: #e7dfd7;
+  --color-line-strong: #c9bdb2;
+  --color-accent: #8a4a3d;
+  --color-accent-strong: #6f3a2f;
+  --radius: 1rem;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+}

@@ -1,0 +1,80 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import { getConfig } from '../lib/data';
+import { allowIndexing } from '../lib/site';
+import { safeHref } from '../lib/text';
+
+interface Props { title: string; description?: string | null; image?: string | null }
+const { title, description, image } = Astro.props;
+
+const config = (await getConfig()).data?.config;
+const siteName = config?.siteName ?? 'Inspirate';
+const metaDescription = description?.trim() || config?.description || '';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const shareImage = image ?? config?.socialImage ?? undefined;
+const imageUrl = shareImage ? new URL(shareImage, Astro.site).href : undefined;
+const nav = (config?.nav ?? []).filter((n) => n && n.label && safeHref(n.link));
+const whatsapp = config?.whatsapp?.replace(/\D/g, '');
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Inspirate',
+  url: config?.retailUrl,
+  sameAs: config?.instagram ? [config.instagram] : undefined,
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {metaDescription && <meta name="description" content={metaDescription} />}
+    <link rel="canonical" href={canonical} />
+    {!allowIndexing && <meta name="robots" content="noindex,nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={title} />
+    {metaDescription && <meta property="og:description" content={metaDescription} />}
+    <meta property="og:url" content={canonical} />
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+  </head>
+  <body>
+    <a href="#conteudo" class="skip">Ir para o conteúdo</a>
+    <header class="site-header">
+      <div class="container header-row">
+        <a href="/" class="brand">
+          <span class="brand-name">Inspirate</span>
+          <span class="brand-tag">Marca própria</span>
+        </a>
+        <nav aria-label="Principal" class="nav">
+          {nav.map((n) => <a href={safeHref(n!.link)}>{n!.label}</a>)}
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo"><slot /></main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p class="brand-name">Inspirate</p>
+          {config?.legal && <p class="legal">{config.legal}</p>}
+        </div>
+        <div class="footer-links">
+          {config?.retailUrl && <a href={config.retailUrl} rel="noopener">Loja Inspirate</a>}
+          {config?.wholesaleUrl && <a href={config.wholesaleUrl} rel="noopener">Atacado</a>}
+          {config?.instagram && <a href={config.instagram} rel="noopener">Instagram</a>}
+          {whatsapp && <a href={`https://wa.me/${whatsapp}`} rel="noopener">WhatsApp</a>}
+          {config?.email && <a href={`mailto:${config.email}`}>{config.email}</a>}
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

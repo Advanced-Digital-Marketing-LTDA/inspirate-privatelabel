@@ -1,0 +1,9 @@
+---
+import Blocks from '../blocks/Blocks.astro';
+import { getConfig, type CmsPage } from '../../lib/data';
+
+interface Props { data?: CmsPage | null }
+const { data } = Astro.props;
+const config = (await getConfig()).data?.config;
+---
+{data && <Blocks data={data} whatsapp={config?.whatsapp} />}

@@ -1,0 +1,14 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+import Actions from './Actions.astro';
+
+interface Props { data: any }
+const { data } = Astro.props;
+---
+<section class="section">
+  <div class="container narrow center">
+    {data.heading && <h1 class="h2" data-tina-field={tinaField(data, 'heading')}>{data.heading}</h1>}
+    {data.text && <p class="lead" data-tina-field={tinaField(data, 'text')}>{data.text}</p>}
+    <Actions actions={data.actions} class="mt-8 justify-center" />
+  </div>
+</section>

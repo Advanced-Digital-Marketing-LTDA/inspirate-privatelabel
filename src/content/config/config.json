@@ -1,0 +1,12 @@
+{
+  "siteName": "Inspirate Marca Própria",
+  "description": "A Inspirate produz a marca própria de pijamas, camisolas, robes e loungewear de outras marcas: revisão técnica de modelagem, busca de tecidos e responsabilidade pela cadeia inteira.",
+  "retailUrl": "https://inspirate.com.br",
+  "wholesaleUrl": "https://atacado.inspirate.com.br",
+  "nav": [
+    { "label": "O que fazemos", "link": "/#o-que-fazemos" },
+    { "label": "Para quem", "link": "/#para-quem" },
+    { "label": "Como pedir", "link": "/#como-pedir" },
+    { "label": "Orçamento", "link": "/#orcamento" }
+  ]
+}

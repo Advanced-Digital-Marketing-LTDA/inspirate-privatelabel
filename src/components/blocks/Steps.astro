@@ -1,0 +1,22 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+
+interface Props { data: any }
+const { data } = Astro.props;
+const items = (data.items ?? []).filter(Boolean);
+---
+<section id="como-pedir" class="section section-tint">
+  <div class="container">
+    {data.heading && <h2 class="h2" data-tina-field={tinaField(data, 'heading')}>{data.heading}</h2>}
+    {data.intro && <p class="lead" data-tina-field={tinaField(data, 'intro')}>{data.intro}</p>}
+    <ol class="steps">
+      {items.map((item: any, i: number) => (
+        <li data-tina-field={tinaField(item)}>
+          <span class="step-n" aria-hidden="true">{i + 1}</span>
+          <h3 class="h3" data-tina-field={tinaField(item, 'title')}>{item.title}</h3>
+          {item.text && <p data-tina-field={tinaField(item, 'text')}>{item.text}</p>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

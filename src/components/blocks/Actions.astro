@@ -1,0 +1,24 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+import { isExternal, safeHref } from '../../lib/text';
+import type { Action } from './shared-fields';
+
+interface Props { actions?: (Action | null)[] | null; class?: string }
+const { actions, class: className = '' } = Astro.props;
+const list = (actions ?? []).filter((a): a is Action => !!a && !!a.label && !!safeHref(a.link));
+---
+{list.length > 0 && (
+  <div class:list={['flex flex-wrap gap-3', className]}>
+    {list.map((a) => {
+      const href = safeHref(a.link)!;
+      return (
+        <a
+          href={href}
+          data-tina-field={tinaField(a)}
+          class:list={['btn', a.style === 'secondary' ? 'btn-secondary' : 'btn-primary']}
+          {...(isExternal(href) ? { rel: 'noopener' } : {})}
+        >{a.label}</a>
+      );
+    })}
+  </div>
+)}
