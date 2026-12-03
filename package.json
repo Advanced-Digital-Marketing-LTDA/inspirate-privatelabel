@@ -8,7 +8,7 @@
   },
   "packageManager": "npm@11.9.0",
   "scripts": {
-    "dev": "tinacms dev -c \"astro dev --host 127.0.0.1\"",
+    "dev": "tinacms dev -c \"astro dev --host 127.0.0.1 --port 3000\"",
     "check": "astro check",
     "build": "tinacms build --content=local -c \"NODE_ENV=production astro build\"",
     "build:local": "tinacms build --local --skip-cloud-checks -c \"NODE_ENV=production astro build\"",

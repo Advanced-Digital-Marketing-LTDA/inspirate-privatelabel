@@ -11,10 +11,10 @@ Node 24.19 and npm 11.9 (`.node-version`).
 ```sh
 npm ci
 cp .env.example .env
-npm run dev          # site on :4321, visual editor at /admin/ (local content, no Tina Cloud login)
+npm run dev          # site on :3000, visual editor at /admin/ (local content, no Tina Cloud login)
 npm test             # quote form validation, forwarding, rate limiter
 npm run check        # astro check
-SITE_URL=http://127.0.0.1:4321 npm run build:local && npm start
+SITE_URL=http://127.0.0.1:3000 npm run build:local && npm start
 ```
 
 `npm run build` and `build:preview` compile against Tina Cloud and stop with `ERR_MISSING_CLOUD_CREDS` unless `PUBLIC_TINA_CLIENT_ID` and `TINA_TOKEN` are set (`build:preview` only skips the cloud schema check, for branches Tina Cloud has not indexed yet). `build:local` needs no credentials but builds against local content only, so use it for local checks, not for the production deploy. Always build with the scripts, never bare `astro build` (Tina generates its client first). A production build fails without `SITE_URL`.
@@ -35,9 +35,9 @@ Header and footer come from the config document. They are edited in the Tina for
 
 ## Deploy on Coolify
 
-1. New application from this repo, branch `main`, build pack **Dockerfile** (`/Dockerfile`), Ports Exposes `4321`, domain `https://privatelabel.inspirate.com.br:4321`.
+1. New application from this repo, branch `main`, build pack **Dockerfile** (`/Dockerfile`), Ports Exposes `3000`, domain `https://privatelabel.inspirate.com.br:3000`.
 2. Build variables (the build fails with `ERR_MISSING_CLOUD_CREDS` without the two Tina values): `SITE_URL=https://privatelabel.inspirate.com.br`, `PUBLIC_TINA_CLIENT_ID`, `TINA_TOKEN`, enable source commit in build (`SOURCE_COMMIT`), `COOLIFY_BRANCH` (Coolify sets it). Keep `PUBLIC_ALLOW_INDEXING` unset until launch.
-3. Runtime variables (Build Variable off): `QUOTE_WEBHOOK_URL`, `QUOTE_WEBHOOK_TOKEN`, `HOST=0.0.0.0`, `PORT=4321`.
+3. Runtime variables (Build Variable off): `QUOTE_WEBHOOK_URL`, `QUOTE_WEBHOOK_TOKEN`, `HOST=0.0.0.0`, `PORT=3000`.
 4. Create the Tina Cloud project for this repo at app.tina.io and add the site URL as an allowed edit origin.
 5. Check `/`, `/healthz`, `/build.json` and one test quote after deploying.
 
