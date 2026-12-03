@@ -19,6 +19,8 @@ SITE_URL=http://127.0.0.1:4321 npm run build:local && npm start
 
 `npm run build` and `build:preview` compile against Tina Cloud and stop with `ERR_MISSING_CLOUD_CREDS` unless `PUBLIC_TINA_CLIENT_ID` and `TINA_TOKEN` are set (`build:preview` only skips the cloud schema check, for branches Tina Cloud has not indexed yet). `build:local` needs no credentials but builds against local content only, so use it for local checks, not for the production deploy. Always build with the scripts, never bare `astro build` (Tina generates its client first). A production build fails without `SITE_URL`.
 
+`tina/tina-lock.json` is committed because Tina Cloud indexes the schema from it. Only `npm run dev` regenerates it, so after any change in `tina/` run `npm run dev` once and commit the updated file.
+
 ## Editing content
 
 Content lives in `src/content/` as JSON: `page/*.json` (a list of blocks) and `config/config.json` (site name, menu, WhatsApp, links). Blocks: hero, features, steps, split, faq, cta, quoteForm. Each is a template in `src/components/blocks/*.template.ts` plus an Astro component. A new block type needs both, an entry in `tina/collections/page.ts` and one in `Blocks.astro`.
