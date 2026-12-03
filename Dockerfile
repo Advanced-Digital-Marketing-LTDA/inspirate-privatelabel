@@ -21,7 +21,8 @@ ARG PUBLIC_TINA_CLIENT_ID=""
 ARG TINA_TOKEN=""
 ARG PUBLIC_ALLOW_INDEXING=""
 ARG COOLIFY_BRANCH=""
-# build = against Tina Cloud; build:preview = staging branches Tina Cloud has not indexed yet.
+# build and build:preview need PUBLIC_TINA_CLIENT_ID and TINA_TOKEN (build:preview skips only the schema check
+# for branches Tina Cloud has not indexed yet). build:local needs none but uses local content only.
 ARG BUILD_SCRIPT="build"
 ENV SITE_URL=$SITE_URL SOURCE_COMMIT=$SOURCE_COMMIT PUBLIC_TINA_CLIENT_ID=$PUBLIC_TINA_CLIENT_ID \
     PUBLIC_ALLOW_INDEXING=$PUBLIC_ALLOW_INDEXING COOLIFY_BRANCH=$COOLIFY_BRANCH NODE_ENV=production
