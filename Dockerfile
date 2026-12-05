@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Coolify: build pack "Dockerfile", location /Dockerfile, exposed port 4321.
+# Coolify: build pack "Dockerfile", location /Dockerfile, exposed port 3000.
 # Build variables: SITE_URL (required), PUBLIC_TINA_CLIENT_ID, TINA_TOKEN, SOURCE_COMMIT,
 # COOLIFY_BRANCH, optional PUBLIC_ALLOW_INDEXING. Runtime variables: QUOTE_WEBHOOK_URL, QUOTE_WEBHOOK_TOKEN.
 FROM node:24.19.0-slim AS build
@@ -31,7 +31,7 @@ RUN case "$BUILD_SCRIPT" in build|build:preview|build:local) ;; *) echo "Invalid
 
 FROM node:24.19.0-slim
 WORKDIR /app
-ENV NODE_ENV=production HOST=0.0.0.0 PORT=4321
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000
 COPY --from=build --chown=node:node /app/dist ./dist
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 # The /tina-island endpoint imports the generated client at runtime.
@@ -39,7 +39,7 @@ COPY --from=build --chown=node:node /app/tina ./tina
 COPY --from=build /app/package.json ./package.json
 COPY LICENSE ./LICENSE
 USER node
-EXPOSE 4321
+EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
   CMD node -e "fetch('http://127.0.0.1:'+process.env.PORT+'/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 CMD ["node", "./dist/server/entry.mjs"]

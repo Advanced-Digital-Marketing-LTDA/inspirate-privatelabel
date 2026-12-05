@@ -19,7 +19,7 @@ try {
 if (process.env.NODE_ENV === 'production' && !process.env.SITE_URL) {
   throw new Error('SITE_URL is required for production builds (the site origin, e.g. https://privatelabel.inspirate.com.br).');
 }
-const site = process.env.SITE_URL || 'http://localhost:4321';
+const site = process.env.SITE_URL || 'http://localhost:3000';
 const siteUrl = new URL(site);
 
 export default defineConfig({
