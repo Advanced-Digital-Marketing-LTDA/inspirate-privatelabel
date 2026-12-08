@@ -1,14 +1,11 @@
 import { getConfig, listPages } from '../lib/data';
-
-// Pages a visitor only reaches after submitting the form: kept out of llms.txt,
-// the sitemap (astro.config.mjs) and robots.txt.
-const unlisted = new Set(['obrigado']);
+import { unlistedSlugs } from '../lib/site';
 
 const line = (text?: string | null) => text?.replace(/\s+/g, ' ').trim() ?? '';
 
 export async function GET({ site }: { site?: URL }) {
   const config = (await getConfig()).data.config;
-  const pages = (await listPages()).filter((p) => !unlisted.has(p._sys.filename));
+  const pages = (await listPages()).filter((p) => !unlistedSlugs.has(p._sys.filename));
   const url = (path: string) => new URL(path, site).href;
 
   const home = pages.find((p) => p._sys.filename === 'home');

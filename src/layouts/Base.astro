@@ -6,8 +6,8 @@ import { getConfig } from '../lib/data';
 import { allowIndexing } from '../lib/site';
 import { safeHref } from '../lib/text';
 
-interface Props { title: string; description?: string | null; image?: string | null }
-const { title, description, image } = Astro.props;
+interface Props { title: string; description?: string | null; image?: string | null; noindex?: boolean }
+const { title, description, image, noindex = false } = Astro.props;
 
 const config = (await getConfig()).data?.config;
 const siteName = config?.siteName ?? 'Inspirate';
@@ -35,6 +35,7 @@ const organization = {
     {metaDescription && <meta name="description" content={metaDescription} />}
     <link rel="canonical" href={canonical} />
     {!allowIndexing && <meta name="robots" content="noindex,nofollow" />}
+    {allowIndexing && noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content={siteName} />
