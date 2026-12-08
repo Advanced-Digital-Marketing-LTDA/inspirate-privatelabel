@@ -38,7 +38,12 @@ export default defineConfig({
     }],
   },
   compressHTML: true,
-  integrations: [tina(), sitemap()],
+  integrations: [
+    tina(),
+    // The thank-you page is only reached after a quote: noindex, so keep it out of the
+    // sitemap (unlistedSlugs in src/lib/site.ts).
+    sitemap({ filter: (page) => !/\/obrigado\/?$/.test(new URL(page).pathname) }),
+  ],
   build: { inlineStylesheets: 'always' },
   image: {
     layout: 'constrained',
