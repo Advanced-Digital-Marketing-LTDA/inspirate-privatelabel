@@ -38,7 +38,12 @@ export default defineConfig({
     }],
   },
   compressHTML: true,
-  integrations: [tina(), sitemap()],
+  integrations: [
+    tina(),
+    // The thank-you page is only reached after a quote; keep it out of the sitemap
+    // (also excluded from llms.txt and disallowed in robots.txt).
+    sitemap({ filter: (page) => !/\/obrigado\/?$/.test(new URL(page).pathname) }),
+  ],
   build: { inlineStylesheets: 'always' },
   image: {
     layout: 'constrained',
