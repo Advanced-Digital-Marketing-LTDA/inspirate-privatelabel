@@ -2,7 +2,7 @@
 # Coolify: build pack "Dockerfile", location /Dockerfile, exposed port 3000.
 # Build variables: SITE_URL (required), PUBLIC_TINA_CLIENT_ID, TINA_TOKEN, SOURCE_COMMIT,
 # COOLIFY_BRANCH, optional PUBLIC_ALLOW_INDEXING. Runtime variables: QUOTE_WEBHOOK_URL, QUOTE_WEBHOOK_TOKEN.
-FROM node:24.19.0-slim AS build
+FROM node:24.24.0-slim AS build
 WORKDIR /app
 ENV ASTRO_TELEMETRY_DISABLED=1 NODE_OPTIONS=--max-old-space-size=4096
 COPY package.json package-lock.json ./
@@ -29,7 +29,7 @@ ENV SITE_URL=$SITE_URL SOURCE_COMMIT=$SOURCE_COMMIT PUBLIC_TINA_CLIENT_ID=$PUBLI
 RUN case "$BUILD_SCRIPT" in build|build:preview|build:local) ;; *) echo "Invalid BUILD_SCRIPT: $BUILD_SCRIPT" >&2; exit 1 ;; esac \
  && npm run "$BUILD_SCRIPT" && npm prune --omit=dev --ignore-scripts
 
-FROM node:24.19.0-slim
+FROM node:24.24.0-slim
 WORKDIR /app
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000
 COPY --from=build --chown=node:node /app/dist ./dist
