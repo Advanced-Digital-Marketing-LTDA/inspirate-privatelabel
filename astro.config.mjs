@@ -52,6 +52,7 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss(), tinaAdminDevRedirect()],
-    ssr: { noExternal: ['@tinacms/astro', '@tinacms/bridge'] },
+    // tinacms is bundled into the server so the runtime image ships without the package and its zod 3.
+    ssr: { noExternal: ['@tinacms/astro', '@tinacms/bridge', 'tinacms'] },
   },
 });
